@@ -1,0 +1,15 @@
+{
+  "hash_basis": "SHA-256 of the exact CSV bytes with CRLF normalized to LF.",
+  "development": {
+    "path": "data/COVID-19_Reported_Patient_Impact_and_Hospital_Capacity_by_State_Timeseries__RAW_.csv",
+    "source": "https://github.com/danielshort3/Covid-Analysis/blob/eb8fb705e0ec570ba7f5634fdc843418ccd5e473/data/COVID-19_Reported_Patient_Impact_and_Hospital_Capacity_by_State_Timeseries__RAW_.csv",
+    "sha256": "ed74dba78ff8b5db07712c7700de396f725bfadd698e5941e61fc092faaa51f1"
+  },
+  "holdout": {
+    "path": "data/hhs-icu-2023-06-17_to_2024-04-27.csv",
+    "source": "https://datahub.hhs.gov/Hospital/COVID-19-Reported-Patient-Impact-and-Hospital-Capa/g62h-syeh",
+    "query": "https://datahub.hhs.gov/resource/g62h-syeh.csv?%24select=state%2Cdate%2Cadult_icu_bed_utilization%2Cadult_icu_bed_utilization_numerator%2Cadult_icu_bed_utilization_denominator%2Cadult_icu_bed_utilization_coverage%2Cinpatient_beds_utilization%2Cinpatient_beds_utilization_numerator%2Cinpatient_beds_utilization_denominator%2Cinpatient_beds_utilization_coverage%2Cpercent_of_inpatients_with_covid%2Cpercent_of_inpatients_with_covid_numerator%2Cpercent_of_inpatients_with_covid_denominator%2Cpercent_of_inpatients_with_covid_coverage%2Cadult_icu_bed_covid_utilization%2Cadult_icu_bed_covid_utilization_numerator%2Cadult_icu_bed_covid_utilization_denominator%2Cadult_icu_bed_covid_utilization_coverage&%24where=date+between+%272023-06-17T00%3A00%3A00%27+and+%272024-04-27T00%3A00%3A00%27&%24order=state%2Cdate&%24limit=50000",
+    "rows": 17064,
+    "sha256": "dc4d2bf6b654f469ff5c53f8e29976a5c54cc96429d073810c3dad277286b1c5"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "below_threshold_test": {
+    "positive_state_days": 214,
+    "correct_xgboost_alerts": 3
+  },
+  "protocol_commit": "a8dc0428a7c653a421784d0a0b9efaceb39363ed",
+  "legacy_label_audit": {
+    "archived_rows": 18636,
+    "comparable": 18630,
+    "labels_changed": 889,
+    "louisiana_2022_07_07": {
+      "original_peak": 0.916083916083916,
+      "same_state_peak": 0.74793956043956
+    }
+  },
+  "date_windows": {
+    "training": [
+      "2020-01-01",
+      "2022-06-23"
+    ],
+    "early_stopping": [
+      "2022-07-01",
+      "2022-12-24"
+    ],
+    "calibration": [
+      "2023-01-01",
+      "2023-06-10"
+    ],
+    "test": [
+      "2023-07-01",
+      "2024-04-20"
+    ]
+  },
+  "training": {
+    "first_date": "2020-07-11",
+    "last_date": "2022-06-23",
+    "jurisdictions": 54,
+    "rows": 37815,
+    "positives": 1792,
+    "prevalence": 0.047388602406452464
+  },
+  "early_stopping": {
+    "first_date": "2022-07-01",
+    "last_date": "2022-12-24",
+    "jurisdictions": 54,
+    "rows": 9558,
+    "positives": 183,
+    "prevalence": 0.019146264908976772
+  },
+  "trees_selected": 147,
+  "trees_evaluated": 197,
+  "calibration_precision_target": 0.75,
+  "xgboost_cutoff": 0.8556941151618958,
+  "calibration": {
+    "first_date": "2023-01-01",
+    "last_date": "2023-06-10",
+    "jurisdictions": 54,
+    "rows": 8694,
+    "positives": 176,
+    "prevalence": 0.020243846330802853,
+    "xgboost": {
+      "average_precision": 0.4598246694676829,
+      "roc_auc": 0.9506166086789473,
+      "operating_point": {
+        "alerts": 37,
+        "true_positives": 31,
+        "false_positives": 6,
+        "false_negatives": 145,
+        "true_negatives": 8512,
+        "precision": 0.8378378378378378,
+        "recall": 0.17613636363636365
+      }
+    },
+    "persistence": {
+      "average_precision": 0.44207793225434683,
+      "roc_auc": 0.8441322120002561,
+      "operating_point": {
+        "alerts": 59,
+        "true_positives": 45,
+        "false_positives": 14,
+        "false_negatives": 131,
+        "true_negatives": 8504,
+        "precision": 0.7627118644067796,
+        "recall": 0.2556818181818182
+      }
+    }
+  },
+  "test": {
+    "first_date": "2023-07-01",
+    "last_date": "2024-04-20",
+    "jurisdictions": 54,
+    "rows": 15930,
+    "positives": 308,
+    "prevalence": 0.01933458882611425,
+    "xgboost": {
+      "average_precision": 0.4457295900587012,
+      "roc_auc": 0.9403257893047933,
+      "operating_point": {
+        "alerts": 29,
+        "true_positives": 29,
+        "false_positives": 0,
+        "false_negatives": 279,
+        "true_negatives": 15622,
+        "precision": 1.0,
+        "recall": 0.09415584415584416
+      }
+    },
+    "persistence": {
+      "average_precision": 0.520920214274046,
+      "roc_auc": 0.9058088243851911,
+      "operating_point": {
+        "alerts": 119,
+        "true_positives": 94,
+        "false_positives": 25,
+        "false_negatives": 214,
+        "true_negatives": 15597,
+        "precision": 0.7899159663865546,
+        "recall": 0.3051948051948052
+      }
+    }
+  }
+}
