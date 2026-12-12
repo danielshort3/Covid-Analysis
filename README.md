@@ -17,6 +17,18 @@ One forecast covers one state or territory on one day. The outcome is positive i
 
 The simple rule caught more positive state-days and had higher average precision when ranked by current occupancy. XGBoost ranked better by ROC AUC, and its 29 alerts came from the District of Columbia, Georgia and Rhode Island. Twenty-six of those alerts occurred when adult ICU occupancy was already at or above 90%. [State-day predictions](results/test-predictions.csv) · [Exact results](results/evaluation.json)
 
+## Did the alerts catch separate threshold crossings?
+
+In a secondary review, 25 observed crossings followed seven consecutive days
+below 90% in the same jurisdiction. The three early model alerts all preceded
+one crossing. The first came five days before it. That leaves 24 crossings
+without an early signal, so I would decline to use the model as a warning system.
+
+Run `python event_review.py` on the existing test file. The rule requires
+seven observed preceding calendar days in the test window. It excludes
+crossings close to the beginning of the sample or gaps. Events are descriptive
+and need not be independent. The original frozen daily evaluation remains primary.
+
 ## Why the analysis changed
 
 The original notebook calculated the maximum future occupancy across adjacent rows from different states. It also misaligned historical predictors after resetting row indices. It passed the old test data to preprocessing and the early-stopping setup, then assessed the precision target on those dates. Rebuilding calendar windows within each state changed **889 of 18,630 comparable archived labels**. For a Louisiana forecast on July 7, 2022, the original assigned maximum was 91.6%. Louisiana’s own maximum on July 8–14 was 74.8%. [Original notebook](https://github.com/danielshort3/Covid-Analysis/blob/eb8fb705e0ec570ba7f5634fdc843418ccd5e473/covid_analysis.ipynb)
