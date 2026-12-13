@@ -1,0 +1,84 @@
+{
+  "cutoffs": {
+    "xgboost": 0.8556941151618958,
+    "trend": 1.224489795918
+  },
+  "calibration": {
+    "state_days": 8694,
+    "below_threshold_days": 8635,
+    "jurisdiction_months_30d": 289.8,
+    "qualifying_crossings": 11,
+    "xgboost": {
+      "alerts": 7,
+      "alerts_by_jurisdiction": {
+        "MS": 1,
+        "NC": 1,
+        "NH": 1,
+        "RI": 1,
+        "TX": 2,
+        "VT": 1
+      },
+      "alerts_before_qualifying_crossings": 0,
+      "other_alerts_followed_by_high_occupancy": 4,
+      "false_alerts": 3,
+      "false_alerts_per_30_day_jurisdiction_month": 0.010352,
+      "crossings_warned": 0,
+      "event_recall": 0.0,
+      "median_first_lead_days": null,
+      "first_leads_in_days": []
+    },
+    "trend": {
+      "alerts": 7,
+      "alerts_by_jurisdiction": {
+        "AS": 3,
+        "VI": 3,
+        "VT": 1
+      },
+      "alerts_before_qualifying_crossings": 0,
+      "other_alerts_followed_by_high_occupancy": 0,
+      "false_alerts": 7,
+      "false_alerts_per_30_day_jurisdiction_month": 0.024155,
+      "crossings_warned": 0,
+      "event_recall": 0.0,
+      "median_first_lead_days": null,
+      "first_leads_in_days": []
+    }
+  },
+  "test": {
+    "state_days": 15930,
+    "below_threshold_days": 15811,
+    "jurisdiction_months_30d": 531.0,
+    "qualifying_crossings": 25,
+    "xgboost": {
+      "alerts": 3,
+      "alerts_by_jurisdiction": {
+        "RI": 3
+      },
+      "alerts_before_qualifying_crossings": 3,
+      "other_alerts_followed_by_high_occupancy": 0,
+      "false_alerts": 0,
+      "false_alerts_per_30_day_jurisdiction_month": 0.0,
+      "crossings_warned": 1,
+      "event_recall": 0.04,
+      "median_first_lead_days": 5,
+      "first_leads_in_days": [
+        5
+      ]
+    },
+    "trend": {
+      "alerts": 25,
+      "alerts_by_jurisdiction": {
+        "AS": 18,
+        "VI": 7
+      },
+      "alerts_before_qualifying_crossings": 0,
+      "other_alerts_followed_by_high_occupancy": 0,
+      "false_alerts": 25,
+      "false_alerts_per_30_day_jurisdiction_month": 0.047081,
+      "crossings_warned": 0,
+      "event_recall": 0.0,
+      "median_first_lead_days": null,
+      "first_leads_in_days": []
+    }
+  }
+}
