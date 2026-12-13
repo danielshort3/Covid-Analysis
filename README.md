@@ -29,6 +29,65 @@ seven observed preceding calendar days in the test window. It excludes
 crossings close to the beginning of the sample or gaps. Events are descriptive
 and need not be independent. The original frozen daily evaluation remains primary.
 
+## Could a recent trend give earlier warning?
+
+The original current-occupancy rule cannot give advance warning while the
+jurisdiction is below 90%. I compared XGBoost with a seven-day straight-line
+trend that can issue an alert before the threshold is reached. **I would
+withhold both rules.** The trend missed every qualifying crossing. XGBoost
+missed 24 of 25.
+
+| Below-90% alerts | XGBoost | Seven-day trend |
+| --- | ---: | ---: |
+| Calibration alerts, Jan 1–Jun 10, 2023 | 7 | 7 |
+| Later alerts, Jul 1, 2023–Apr 20, 2024 | 3 | 25 |
+| Later crossings warned | 1 of 25 (4%) | 0 of 25 (0%) |
+| First lead time among warned crossings | 5 days (one event) | No detections |
+| Later false alerts | 0 | 25 |
+| False alerts per 30-day jurisdiction-month | 0 | 0.047 |
+
+I matched the early alert counts on the calibration data and held both
+cutoffs fixed. The later alert counts diverged. The trend generated 18
+alerts in American Samoa and seven in the U.S. Virgin Islands. The pooled
+false-alert rate hides that concentration. The three XGBoost alerts all
+preceded the same Rhode Island crossing.
+
+### How to reproduce the comparison
+
+Run `python trend_review.py` and compare the output with
+[the saved results](results/trend-review.json). Run
+`python -m unittest -v test_trend_review` to check it. Both commands use
+only the Python standard library. The script checks the input hashes,
+recalculates labels and verifies the saved predictions against the
+original aggregate metrics. It does not refit XGBoost.
+
+1. Restrict alerts from either rule to eligible dates with current occupancy
+   below 90%. For each such date, fit a line through the last seven daily
+   occupancies in that jurisdiction, including the forecast day. Use its
+   value seven days ahead as a ranking score. The line can extrapolate above
+   one. Its value is neither a probability nor a physical capacity estimate.
+2. Keep the original XGBoost cutoff. On the 8,635 below-threshold calibration
+   days, pick the trend cutoff that most closely matches the seven early
+   XGBoost alerts. Include all ties and prefer fewer alerts when two counts
+   are equally close. The selected trend cutoff was 1.224489795918. Neither
+   method warned of any of the 11 qualifying calibration crossings.
+3. Freeze both cutoffs. Compare alerts on the same 15,811 below-threshold
+   dates in the later evaluation. For each crossing defined above, use the
+   earliest alert in its seven preceding days for lead time. Count at most
+   one detection per crossing.
+4. A false alert means no reading reached 90% in the next seven dates.
+   Repeated warnings count separately toward workload. An alert followed by
+   high occupancy without seven prior days below 90% can be correct on the daily
+   target but contributes no event detection. The exposure denominator is
+   all 15,930 monitored state-days divided by 30, or 531 jurisdiction-months,
+   including days on which alerts were suppressed.
+
+This is an **exploratory retrospective comparison**. I had already reviewed
+the later XGBoost results before specifying the trend. There are only 25
+events, some near one another. Both early alerts and reporting revisions can
+cluster by jurisdiction. A new period would be needed for an independent
+test. [Method and code](trend_review.py) · [Original protocol](PROTOCOL.md)
+
 ## Why the analysis changed
 
 The original notebook calculated the maximum future occupancy across adjacent rows from different states. It also misaligned historical predictors after resetting row indices. It passed the old test data to preprocessing and the early-stopping setup, then assessed the precision target on those dates. Rebuilding calendar windows within each state changed **889 of 18,630 comparable archived labels**. For a Louisiana forecast on July 7, 2022, the original assigned maximum was 91.6%. Louisiana’s own maximum on July 8–14 was 74.8%. [Original notebook](https://github.com/danielshort3/Covid-Analysis/blob/eb8fb705e0ec570ba7f5634fdc843418ccd5e473/covid_analysis.ipynb)
